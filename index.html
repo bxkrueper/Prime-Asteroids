@@ -1,0 +1,84 @@
+<!doctype html>
+
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload = 'load()'>
+
+<canvas id="myCanvas"></canvas>
+
+<script src="src/GameEngine/DebugToggle.js"></script>
+<script src="src/GameEngine/DisplayUpdaterObject.js" ></script>
+<script src="src/GameEngine/MoveZoomCamera.js"></script>
+<script src="src/GameEngine/Timer.js"></script>
+<script src="src/GameEngine/World.js"></script>
+<script src="src/GameEngine/WorldView.js"></script>
+
+<script src="src/Asteroids/Asteroid.js"></script>
+<script src="src/Asteroids/Background.js"></script>
+<script src="src/Asteroids/StageWorld.js"></script>
+<script src="src/Asteroids/Cannon.js"></script>
+<script src="src/Asteroids/BasicProjectile.js"></script>
+<script src="src/Asteroids/CollisionChecker.js"></script>
+<script src="src/Asteroids/AsteroidFactory.js"></script>
+<script src="src/Asteroids/AsteroidSpawner.js"></script>
+
+
+<script src="src/MyLibraries/CtxAlgs.js"></script>
+<script src="src/MyLibraries/MyMath.js"></script>
+<script src="src/MyLibraries/SortedLinkedList.js"></script>
+<script src="src/MyLibraries/Images.js"></script>
+
+
+
+
+
+
+
+<script type="text/javascript">
+"use strict";
+
+	var worldView;
+    var supportsTouch;
+
+	function load(){
+		supportsTouch = 'ontouchstart' in window || navigator.msMaxTouchPoints;
+    	console.log('supportsTouch:' + supportsTouch);
+
+		var canvas = document.getElementById("myCanvas");
+		var ctx = canvas.getContext("2d");
+
+        _setUpCanvasContainer(canvas);
+
+		worldView = new WorldView(ctx);
+		let world = new StageWorld();
+		worldView.world = world;
+	}
+    function _setUpCanvasContainer(canvas){
+		let dims = _getSpaceForContainer();
+		canvas.width  = dims.width;
+		canvas.height = dims.height;
+
+		window.addEventListener("resize", function(){
+			recalculateContainerDims();
+		});
+	}
+	function _getSpaceForContainer(){
+		// let rect = document.getElementById("menuStrip").getBoundingClientRect();//absolute position
+		return {width:window.innerWidth, height: window.innerHeight-0};//(rect.bottom-rect.top)
+	}
+	function recalculateContainerDims(){
+		let dims = _getSpaceForContainer();
+        let canvas = worldView.canvas;
+		canvas.width  = dims.width;
+		canvas.height = dims.height;
+	}
+
+	
+</script>
+
+</body>
+
+</html>
