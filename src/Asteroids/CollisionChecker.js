@@ -22,4 +22,61 @@ class CollisionChecker{
 
         return null;
     }
+
+    //returns {asteroid,collisionPoint,distance} or null
+    static getLineCollisionInfo(startPoint,normalizedDirectionVector){
+        // let _tempAsteroidInfo = {};//store distance and perp point so as to no recalculate
+        let asteroidsInPath = [];
+        let asteroidList = CollisionChecker.asteroidList;
+        for(let i=0;i<asteroidList.length;i++){
+            let asteroid = asteroidList[i];
+
+            if(CollisionChecker.asteroidInPath(asteroid,startPoint,normalizedDirectionVector)) asteroidsInPath.push(asteroid);
+            // let distanceFromAsteroidCenterToLine = LA.findDistanceOfPointToLine([asteroid.x,asteroid.y],startPoint,normalizedDirectionVector);
+            // if(distanceFromAsteroidCenterToLine<asteroid.radius){
+                
+            //     asteroid.__ccDistanceToLine = distanceFromAsteroidCenterToLine;
+            // }
+        }
+        if(asteroidsInPath.length===0) return null;
+
+        let closestAsteroid = null;
+        let closestCollisionPoint = null;
+        let closestDistance = Number.POSITIVE_INFINITY;
+        for(let i=0;i<asteroidsInPath.length;i++){
+            let asteroid = asteroidsInPath[i];
+
+            let collisionPoint = CollisionChecker.getCollisionPoint(asteroid,startPoint,normalizedDirectionVector);
+            let distanceToCollisionPoint = Math.hypot(startPoint[0]-collisionPoint[0],startPoint[1]-collisionPoint[1]);
+            if(distanceToCollisionPoint<closestDistance){
+                closestAsteroid = asteroid;
+                closestCollisionPoint = collisionPoint;
+                closestDistance = distanceToCollisionPoint;
+            }
+        }
+
+        return {asteroid:closestAsteroid, collisionPoint:closestCollisionPoint, distance:closestDistance};
+    }
+
+    static asteroidInPath(asteroid,startPoint,normalizedDirectionVector){
+        let distanceOfPointToLine = LA.findDistanceOfPointToLine([asteroid.x,asteroid.y],startPoint,normalizedDirectionVector);
+        if(distanceOfPointToLine>asteroid.radius) return false;
+
+        if(Math.hypot(asteroid.x-startPoint[0],asteroid.y-startPoint[1])<asteroid.radius) return true;
+
+        //check if asteroid is in front  (A-C)dot N > 0
+        // let vectorCToA = LA.subtractVectors([asteroid.x,asteroid.y],startPoint);
+        // let dot = LA.dotProduct(vectorCToA,normalizedDirectionVector);
+        // return dot>0;
+        return normalizedDirectionVector[0]*(asteroid.x-startPoint[0])+normalizedDirectionVector[1]*(asteroid.y-startPoint[1])>0;
+    }
+
+    static getCollisionPoint(asteroid,startPoint,normalizedDirectionVector){
+        let closestPointOnLine = LA.findClosestPointOnLineToPoint([asteroid.x,asteroid.y],startPoint,normalizedDirectionVector);
+        let radius = asteroid.radius;
+        let distanceToLine = Math.hypot(closestPointOnLine[0]-asteroid.x,closestPointOnLine[1]-asteroid.y);//asteroid.__ccDistanceToLine;
+        let distanceFromClosestPointOnLineToCollisionPoint = Math.sqrt(radius*radius-distanceToLine*distanceToLine);
+        let collisionPoint = LA.addVectors(closestPointOnLine,LA.scaleVector(-distanceFromClosestPointOnLineToCollisionPoint,normalizedDirectionVector));
+        return collisionPoint;
+    }
 }

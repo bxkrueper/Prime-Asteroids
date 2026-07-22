@@ -7,6 +7,49 @@ class MyMath{
         max+=1;
         return Math.floor(Math.random()*(max-min)+min);
     }
+    static randomNorm(mean,sd,lowerBound=Math.NEGATIVE_INFINITY,upperBound=Math.POSITIVE_INFINITY){
+        let rand = Math.random();
+        let result = MyMath.invNorm(rand,mean,sd);
+        if(result<lowerBound) return lowerBound;
+        if(result>upperBound) return upperBound;
+        return result;
+    }
+    //from google AI. not tested for accuracy
+    static invNorm(p,mean=0,std=1) {
+        if (p <= 0 || p >= 1) {
+            throw new Error("Probability p must be strictly between 0 and 1.");
+        }
+
+        // Split the symmetric distribution at 0.5 for numerical stability
+        const split = p > 0.5 ? 1 - p : p;
+        const t = Math.sqrt(-2.0 * Math.log(split));
+
+        // Odeh & Evans polynomial coefficients
+        const p0 = -0.322232431088;
+        const p1 = -1.0;
+        const p2 = -0.342242088547;
+        const p3 = -0.0204231210245;
+        const p4 = -0.0000453642210148;
+
+        const q0 = 0.0993484626060;
+        const q1 = 0.588581570495;
+        const q2 = 0.531103462366;
+        const q3 = 0.103537752850;
+        const q4 = 0.0038560700634;
+
+        // Calculate numerator and denominator
+        const num = p0 + t * (p1 + t * (p2 + t * (p3 + t * p4)));
+        const den = q0 + t * (q1 + t * (q2 + t * (q3 + t * q4)));
+
+        let z = t + num / den;
+
+        // Invert the sign if the original probability was less than 0.5
+        if (p < 0.5) {
+            z = -z;
+        }
+
+        return mean + z*std;
+    }
 
     //ex: 0.25 will be true while 0.3333333333333 is not
     //////not finished

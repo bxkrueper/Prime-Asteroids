@@ -4,6 +4,7 @@ class Cannon{
         this.direction = -3*Math.PI/2;
         this.length = 100;
         this.fireCooldown = 8;
+        this.collisionInfo = null;
 	}
 
 	//Override
@@ -26,7 +27,7 @@ class Cannon{
     }
 
     tick(){
-        
+        this.updateLineCollisionInfo();
 
         if(this.world.worldView.currentButtonDown!='none'){
             this.giveFireCommand();
@@ -36,9 +37,14 @@ class Cannon{
     }
     mouseButtonDown(buttonType){
         this.giveFireCommand();
+        for(let i=0;i<100;i++){
+            console.log(MyMath.randomNorm(5,1,4.5,5.5));
+        }
+        
     }
     mouseMoved(){
         this.updateDirection();
+        
     }
     updateDirection(){
         let camera = this.world.camera;
@@ -49,6 +55,19 @@ class Cannon{
         this.lineOfSightLength = Math.max(camera.canvasWidth,camera.canvasHeight)*2;
         this.lineOfSightEndX = this.x+this.lineOfSightLength*Math.cos(this.direction);
         this.lineOfSightEndY = this.y+this.lineOfSightLength*Math.sin(this.direction);
+    }
+    updateLineCollisionInfo(){
+        this.collisionInfo = CollisionChecker.getLineCollisionInfo([this.cannonEndX,this.cannonEndY],[Math.cos(this.direction),Math.sin(this.direction)]);
+        if(this.collisionInfo==null){
+            console.log('collision info: null');
+        }else{
+            console.log('collision info: ' + this.collisionInfo.collisionPoint[0] + ' , ' + this.collisionInfo.collisionPoint[1]);
+        }
+        
+        // if(this.collisionInfo!=null){
+        //     this.lineOfSightEndX = this.collisionInfo.collisionPoint[0];
+        //     this.lineOfSightEndY = this.collisionInfo.collisionPoint[1];
+        // }
     }
     giveFireCommand(){
         if(this.timeSinceLastFire>=this.fireCooldown){
@@ -65,13 +84,19 @@ class Cannon{
     }
 
 	drawCanvas(ctx){
-        ctx.strokeStyle = "rgba(255, 0, 0, 0.2)";
+        ctx.strokeStyle = "rgba(255, 0, 0, 0.3)";
         ctx.lineWidth = 1;
-        CtxAlgs.drawDottedLine(this.cannonEndX,this.cannonEndY,this.lineOfSightEndX,this.lineOfSightEndY,ctx,[13,15]);
+        if(this.collisionInfo==null){
+            CtxAlgs.drawDottedLine(this.cannonEndX,this.cannonEndY,this.lineOfSightEndX,this.lineOfSightEndY,ctx,[13,15]);
+        }else{
+            CtxAlgs.drawDottedLine(this.cannonEndX,this.cannonEndY,this.collisionInfo.collisionPoint[0],this.collisionInfo.collisionPoint[1],ctx,[13,15]);
+        }
+        
 
         ctx.fillStyle = 'grey';
         ctx.strokeStyle = 'grey';
         ctx.lineWidth = 10;
+        
         CtxAlgs.drawLine(this.x,this.y,this.cannonEndX,this.cannonEndY,ctx);
 	}
 

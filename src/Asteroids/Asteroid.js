@@ -1,12 +1,12 @@
 class Asteroid{
 
-	constructor(x,y,vx,vy,number,size,hp,picture,angle,angularVelocity){
+	constructor(x,y,vx,vy,number,radius,hp,picture,angle,angularVelocity){
 		this.x=x;
         this.y=y;
         this.vx=vx;
         this.vy=vy;
         this.number=number;
-        this.size=size;
+        this.radius=radius;
         this.hp=hp;
         this.picture = picture;
         this.angle=angle;
@@ -46,7 +46,7 @@ class Asteroid{
     }
 
     contains(x,y){
-        return Math.hypot(this.x-x,this.y-y)<this.size;
+        return Math.hypot(this.x-x,this.y-y)<this.radius;
     }
 
     tick(){
@@ -109,21 +109,21 @@ class Asteroid{
     }
 
 	drawCanvas(ctx){
-        // Images.draw(this.picture,this.x,this.y,this.size,this.size,ctx,this.world.camera);
-        // ctx.drawImage(this.picture,this.x-this.size,this.y-this.size,this.size*2,this.size*2);
-        Images.drawRotated(this.picture,this.x,this.y,this.size*2,this.size*2,this.angle,ctx);
+        // Images.draw(this.picture,this.x,this.y,this.radius,this.radius,ctx,this.world.camera);
+        // ctx.drawImage(this.picture,this.x-this.radius,this.y-this.radius,this.radius*2,this.radius*2);
+        Images.drawRotated(this.picture,this.x,this.y,this.radius*2,this.radius*2,this.angle,ctx);
         // ctx.fillStyle = 'red';
         // CtxAlgs.point(this.x,this.y,3,ctx);
         ctx.fillStyle = this.color;
         ctx.lineWidth = 1;
         if(this._timeSinceDamage===1){
             ctx.fillStyle = "rgba(255, 0, 0, 0.6)";
-            CtxAlgs.point(this.x,this.y,this.size,ctx);
+            CtxAlgs.point(this.x,this.y,this.radius,ctx);
         }
-        // CtxAlgs.circle(this.x,this.y,this.size,ctx);
+        // CtxAlgs.circle(this.x,this.y,this.radius,ctx);
 
         ctx.textBaseline = 'bottom';
-        let textSize = this.size/2;
+        let textSize = this.radius/2;
         if(textSize<20) textSize=20; if(textSize>40) textSize=40;
         CtxAlgs.drawText(ctx,this.number.toString(),this.x,this.y,textSize,'Arial','white','center','center',undefined);
 
@@ -132,7 +132,7 @@ class Asteroid{
 
     outOfBounds(){
         let camera = this.world.camera;
-        return this.x+this.size<-10 || this.x-this.size>camera.canvasWidth+10 || this.y+this.size<-10 || this.y-this.size>camera.canvasHeight+10;
+        return this.x+this.radius<-10 || this.x-this.radius>camera.canvasWidth+10 || this.y+this.radius<-10 || this.y-this.radius>camera.canvasHeight+10;
     }
 
     toString(){

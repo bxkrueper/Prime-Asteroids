@@ -16,7 +16,7 @@ class StageWorld extends World{
         this.background = new Background();
         this.add(this.background);
         this.add(AsteroidFactory.fromNumber(1,100,100));
-		this.add(AsteroidFactory.fromNumber(2,200,100));
+		this.add(AsteroidFactory.fromNumber(2,780,890));
 		this.add(AsteroidFactory.fromNumber(3,300,100));
 		this.add(AsteroidFactory.fromNumber(4,400,100));
 		this.add(AsteroidFactory.fromNumber(5,500,100));
