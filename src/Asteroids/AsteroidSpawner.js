@@ -23,7 +23,7 @@ class AsteroidSpawner{
     }
 
     getNextTickToSpawn(tickNumber){
-        return tickNumber + 45;
+        return tickNumber + 135;
     }
 
     spawnAsteroid(asteroidID){
