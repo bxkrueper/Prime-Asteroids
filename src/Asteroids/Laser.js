@@ -10,12 +10,17 @@ class Laser{
 
         this.ticksAlive = 0;
         this.ticksToLive = 2;
+        this.sound = Sounds.get("laser.mp3");
+        this.clankSound = Sounds.get("clank.mp3");
 	}
 
 	//Override
 	doOnAdd(){
 		this.world.addEventListener(this,'drawCanvas',this.drawCanvas,this.world.priorities['Projectile']);
         this.world.addEventListener(this,'tick',this.tick);
+
+        this.sound.currentTime = 0;
+        this.sound.play();
 
         this.collisionInfo = CollisionChecker.getLineCollisionInfo([this.startX,this.startY],[Math.cos(this.direction),Math.sin(this.direction)]);
         if(this.collisionInfo==null){
@@ -29,7 +34,10 @@ class Laser{
             this.endX = this.collisionInfo.collisionPoint[0];
             this.endY = this.collisionInfo.collisionPoint[1];
 
-            if(!this.target.isPrime){
+            if(this.target.isPrime){
+                this.clankSound.currentTime = 0;
+                this.clankSound.play();
+            }else{
                 this.target.damage(this.damage);
             }
             

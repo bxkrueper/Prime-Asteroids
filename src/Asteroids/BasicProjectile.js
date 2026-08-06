@@ -7,6 +7,7 @@ class BasicProjectile{
         this.vy=vy;
         this.size=size;
         this.damage=damage;
+        this.explosionDamage = 10;
 	}
 
 	//Override
@@ -30,6 +31,7 @@ class BasicProjectile{
         if(collidedObject!=null){
             this.world.delete(this);
             collidedObject.damage(this.damage);
+            this.world.add(new Explosion(this.x,this.y,this.size*50,this.explosionDamage));
         }
 
         if(this.outOfBounds()){

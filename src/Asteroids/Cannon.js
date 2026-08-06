@@ -52,8 +52,9 @@ class Cannon{
         
     }
     mouseMoved(){
-        this.updateDirection();
-        
+        if(this.timeSinceLastLaser>3){
+            this.updateDirection();
+        }
     }
     updateDirection(){
         let camera = this.world.camera;
@@ -67,11 +68,11 @@ class Cannon{
     }
     updateLineCollisionInfo(){
         this.collisionInfo = CollisionChecker.getLineCollisionInfo([this.cannonEndX,this.cannonEndY],[Math.cos(this.direction),Math.sin(this.direction)]);
-        if(this.collisionInfo==null){
-            console.log('collision info: null');
-        }else{
-            console.log('collision info: ' + this.collisionInfo.collisionPoint[0] + ' , ' + this.collisionInfo.collisionPoint[1]);
-        }
+        // if(this.collisionInfo==null){
+            // console.log('collision info: null');
+        // }else{
+            // console.log('collision info: ' + this.collisionInfo.collisionPoint[0] + ' , ' + this.collisionInfo.collisionPoint[1]);
+        // }
         
         // if(this.collisionInfo!=null){
         //     this.lineOfSightEndX = this.collisionInfo.collisionPoint[0];

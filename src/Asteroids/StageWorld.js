@@ -1,3 +1,12 @@
+/* ideas
+asteroids separate better
+small fly off particles on break
+impact when hit the ground
+*/
+
+
+
+
 class StageWorld extends World{
 	constructor(){
 		super();
@@ -29,7 +38,7 @@ class StageWorld extends World{
 		this.add(AsteroidFactory.fromNumber(30,1000,300));
 		this.add(AsteroidFactory.fromNumber(40,1000,400));
 		this.add(AsteroidFactory.fromNumber(50,1000,500));
-		this.add(AsteroidFactory.fromNumber(100,1000,600));
+		this.add(AsteroidFactory.fromNumber(101,1000,600));
 		this.add(AsteroidFactory.fromNumber(720,1000,800));
 		this.add(new Cannon());
 		this.add(new AsteroidSpawner());
@@ -61,6 +70,7 @@ class StageWorld extends World{
 		this.priorities['Projectile'] = -1;
 		this.priorities['Asteroid'] = 0;
 		this.priorities['Cannon'] = 1;
+		this.priorities['Explosion'] = 2;
 	}
 
 }

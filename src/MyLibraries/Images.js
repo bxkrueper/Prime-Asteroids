@@ -55,6 +55,9 @@ class _Images{
 
 		ctx.restore();
 	}
+	drawCentered(image,x,y,width,height,ctx,camera){
+		Images.draw(image,x-width/2,y-height/2,width,height,ctx,camera);
+	}
 
 	drawPossiblyFlipped(image,x,y,width,height,isFlippedX,isFlippedY,ctx){
 		ctx.save();

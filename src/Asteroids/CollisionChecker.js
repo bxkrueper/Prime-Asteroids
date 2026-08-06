@@ -23,6 +23,18 @@ class CollisionChecker{
         return null;
     }
 
+    static findAsteroidsInRadius(x,y,radius){
+        let list = CollisionChecker.asteroidList;
+        let asteroidsInRadius = [];
+        for(let i=0;i<list.length;i++){
+            let asteroid = list[i];
+
+            if(Math.hypot(x-asteroid.x,y-asteroid.y)<radius) asteroidsInRadius.push(asteroid);
+        }
+
+        return asteroidsInRadius;
+    }
+
     //returns {asteroid,collisionPoint,distance} or null
     static getLineCollisionInfo(startPoint,normalizedDirectionVector){
         // let _tempAsteroidInfo = {};//store distance and perp point so as to no recalculate
