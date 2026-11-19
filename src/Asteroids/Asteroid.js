@@ -118,12 +118,15 @@ class Asteroid{
             this.world.add(asteriod);
         }
         //split up
+        let radiusSum = childAsteroids[0].radius+childAsteroids[1].radius;
+        childAsteroids[0].x+=radiusSum/2;
+        childAsteroids[1].x-=radiusSum/2;
+
+        //change directions
         let direction = this.direction;
         let speed = this.speed;
         let speed1 = this.speed + MyMath.random(-1,1);
         let speed2 = this.speed + MyMath.random(-1,1);
-        // let direction1 = this.direction + MyMath.random(-0.5,0.5);
-        // let direction2 = this.direction + MyMath.random(-0.5,0.5);
         let directionToLeftCorner = MyMath.findAngleFromTo(this.x,this.y,0,this.world.camera.canvasHeight);
         let directionToRightCorner = MyMath.findAngleFromTo(this.x,this.y,this.world.camera.canvasWidth,this.world.camera.canvasHeight);
         let direction1 = MyMath.random(directionToLeftCorner,directionToRightCorner);
@@ -134,8 +137,8 @@ class Asteroid{
         childAsteroids[0].vy = Math.max(childAsteroids[0].vy,0.5);
         childAsteroids[1].vy = Math.max(childAsteroids[1].vy,0.5);
 
-        childAsteroids[0].x += childAsteroids[0].vx*10; childAsteroids[0].y += childAsteroids[0].vy*10;//give a head start to separate quicker
-        childAsteroids[1].x += childAsteroids[1].vx*10; childAsteroids[1].y += childAsteroids[1].vy*10;//give a head start to separate quicker
+        // childAsteroids[0].x += childAsteroids[0].vx*10; childAsteroids[0].y += childAsteroids[0].vy*10;//give a head start to separate quicker
+        // childAsteroids[1].x += childAsteroids[1].vx*10; childAsteroids[1].y += childAsteroids[1].vy*10;//give a head start to separate quicker
     }
 
 	drawCanvas(ctx){

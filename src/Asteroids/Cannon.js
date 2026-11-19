@@ -3,7 +3,7 @@ class Cannon{
 	constructor(){
         this.direction = -3*Math.PI/2;
         this.length = 100;
-        this.fireCooldown = 8;
+        this.fireCooldown = 20;
         this.laserCooldown = 6;
         this.collisionInfo = null;
 	}
@@ -98,10 +98,11 @@ class Cannon{
     }
     fire(){
         this.timeSinceLastFire = 0;
-        let projectileSpeed = 15;
-        let projectileSize = 5;
-        let projectileDamage = 10;
-        let projectile = new BasicProjectile(this.cannonEndX,this.cannonEndY,projectileSpeed*Math.cos(this.direction),projectileSpeed*Math.sin(this.direction),projectileSize,projectileDamage);
+        let projectileSpeed = BasicProjectile.DEFAULT_SPEED;
+        let projectileSize = BasicProjectile.DEFAULT_SIZE;
+        let explosionSize = BasicProjectile.DEFAULT_EXPLOSION_SIZE;
+        let explosionDamage = BasicProjectile.DEFAULT_EXPLOSION_DAMAGE;
+        let projectile = new BasicProjectile(this.cannonEndX,this.cannonEndY,projectileSpeed*Math.cos(this.direction),projectileSpeed*Math.sin(this.direction),projectileSize,explosionSize,explosionDamage);
         this.world.add(projectile);
     }
 

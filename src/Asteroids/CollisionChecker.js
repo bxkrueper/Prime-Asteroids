@@ -23,13 +23,14 @@ class CollisionChecker{
         return null;
     }
 
+    //finds asteroids within this circle
     static findAsteroidsInRadius(x,y,radius){
         let list = CollisionChecker.asteroidList;
         let asteroidsInRadius = [];
         for(let i=0;i<list.length;i++){
             let asteroid = list[i];
 
-            if(Math.hypot(x-asteroid.x,y-asteroid.y)<radius) asteroidsInRadius.push(asteroid);
+            if(Math.hypot(x-asteroid.x,y-asteroid.y)<radius+asteroid.radius) asteroidsInRadius.push(asteroid);
         }
 
         return asteroidsInRadius;

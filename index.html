@@ -7,6 +7,19 @@
 
 <body onload = 'load()'>
 
+<div id="menuStrip" class="topMenu">
+	<select class="topMenu" id="spawnerSelect" onchange="worldView.world.asteroidSpawnerManager.setSpawner(this.value)">
+        <option value="Manual">Manual</option>
+		<option value="Sequential">Seqential</option>
+        <option value="RandSequential">Random Seqential</option>
+    </select>
+
+    <span id="manual_options">
+        Number:
+        <input id="manual_asteroid_input" type="number" min="2" style="width: 7em;" >
+        <button type="button" onclick="worldView.world.asteroidSpawnerManager.manualSpawner.spawnButtonClicked()">Spawn asteroid</button>
+    </span>
+</div>
 <canvas id="myCanvas"></canvas>
 
 <script src="src/GameEngine/DebugToggle.js"></script>
@@ -24,7 +37,7 @@
 <script src="src/Asteroids/Laser.js"></script>
 <script src="src/Asteroids/CollisionChecker.js"></script>
 <script src="src/Asteroids/AsteroidFactory.js"></script>
-<script src="src/Asteroids/AsteroidSpawner.js"></script>
+<script src="src/Asteroids/AsteroidSpawnerManager.js"></script>
 <script src="src/Asteroids/Explosion.js"></script>
 <script src="src/Asteroids/Animation.js"></script>
 <script src="src/Asteroids/Debris.js"></script>
@@ -61,6 +74,8 @@
 		worldView = new WorldView(ctx);
 		let world = new StageWorld();
 		worldView.world = world;
+
+		addHTMLListeners();
 	}
     function _setUpCanvasContainer(canvas){
 		let dims = _getSpaceForContainer();
@@ -72,14 +87,22 @@
 		});
 	}
 	function _getSpaceForContainer(){
-		// let rect = document.getElementById("menuStrip").getBoundingClientRect();//absolute position
-		return {width:window.innerWidth, height: window.innerHeight-0};//(rect.bottom-rect.top)
+		let rect = document.getElementById("menuStrip").getBoundingClientRect();//absolute position
+		return {width:window.innerWidth, height: window.innerHeight-(rect.bottom-rect.top)};//()
 	}
 	function recalculateContainerDims(){
 		let dims = _getSpaceForContainer();
         let canvas = worldView.canvas;
 		canvas.width  = dims.width;
 		canvas.height = dims.height;
+	}
+	function addHTMLListeners(){
+		document.getElementById('manual_asteroid_input').addEventListener('keydown', (event) => {
+		  if (event.key === 'Enter') {
+		    event.preventDefault();
+		    worldView.world.asteroidSpawnerManager.manualSpawner.spawnButtonClicked();
+		  }
+		});
 	}
 
 	
