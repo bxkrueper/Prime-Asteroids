@@ -27,7 +27,7 @@ class StageWorld extends World{
         // this.add(AsteroidFactory.fromNumber(1,100,100));
 		// this.add(AsteroidFactory.fromNumber(2,780,890));
 		// this.add(AsteroidFactory.fromNumber(3,300,100));
-		// this.add(AsteroidFactory.fromNumber(4,400,100));
+		this.add(AsteroidFactory.fromNumber(4,100,100));
 		// this.add(AsteroidFactory.fromNumber(5,500,100));
 		// this.add(AsteroidFactory.fromNumber(6,600,100));
 		// this.add(AsteroidFactory.fromNumber(7,700,100));
@@ -38,8 +38,8 @@ class StageWorld extends World{
 		// this.add(AsteroidFactory.fromNumber(30,1000,300));
 		// this.add(AsteroidFactory.fromNumber(40,1000,400));
 		// this.add(AsteroidFactory.fromNumber(50,1000,500));
-		// this.add(AsteroidFactory.fromNumber(101,1000,600));
-		// this.add(AsteroidFactory.fromNumber(720,1000,800));
+		this.add(AsteroidFactory.fromNumber(101,1000,600));
+		this.add(AsteroidFactory.fromNumber(1993,1000,500));
 		this.add(new Cannon());
 		this.asteroidSpawnerManager = new AsteroidSpawnerManager();
 		this.add(this.asteroidSpawnerManager);
@@ -70,6 +70,7 @@ class StageWorld extends World{
 		this.priorities['Background'] = -10000000000000;
 		this.priorities['Projectile'] = -1;
 		this.priorities['Asteroid'] = 0;
+		this.priorities['Debris'] = 0.5;
 		this.priorities['Cannon'] = 1;
 		this.priorities['Explosion'] = 2;
 	}

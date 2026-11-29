@@ -91,12 +91,21 @@ class Asteroid{
         
     }
     spawnDebris(){
-        let numberOfDebris = MyMath.randomInt(5,8);
-         let picture = Images.get('brown asteroid 2.png');
+        let numberOfDebris;
+        if(this.radius<100){
+            numberOfDebris = MyMath.randomInt(6,9);
+        }else if(this.radius<200){
+            numberOfDebris = MyMath.randomInt(20,30);
+        }else{
+            numberOfDebris = MyMath.randomInt(40,50);
+        }
+        
+
+        let picture = Images.get('brown asteroid 2.png');
         for(let i=0;i<numberOfDebris;i++){
             let direction = MyMath.random(0,Math.PI*2);
-            let x = this.x + this.radius*Math.cos(direction);
-            let y = this.y + this.radius*Math.sin(direction);
+            let x = this.x + this.radius*Math.cos(direction)*Math.random();
+            let y = this.y + this.radius*Math.sin(direction)*Math.random();
             let speed = MyMath.random(1.5,2.2);
             let size = Math.min(10,this.radius/5);
             let debris = new Debris(x,y,speed,direction,size,picture);

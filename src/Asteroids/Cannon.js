@@ -3,9 +3,11 @@ class Cannon{
 	constructor(){
         this.direction = -3*Math.PI/2;
         this.length = 100;
-        this.fireCooldown = 20;
-        this.laserCooldown = 6;
+        this.fireCooldown = 10;
+        this.laserCooldown = 1;
         this.collisionInfo = null;
+
+        this.continuousLaser = Sounds.get("laser_continuous.mp3");
 	}
 
 	//Override
@@ -15,10 +17,11 @@ class Cannon{
         this.world.addEventListener(this,'doOnWorldViewSet',this.setPosition);
         this.world.addEventListener(this,'mouseButtonDown',this.mouseButtonDown);
         this.world.addEventListener(this,'mouseMoved',this.mouseMoved);
+        this.world.addEventListener(this,'mouseButtonUp',this.mouseButtonUp);
         // this.world.addEventListener(this,'resize_canvas',this.resize_canvas);
 
         this.timeSinceLastFire = 10000;
-        this.timeSinceLastLaser = 10000;
+        // this.timeSinceLastLaser = 10000;
 
 	}
     doOnDelete(){
@@ -38,7 +41,7 @@ class Cannon{
             this.giveFireCommand();
         }
 
-        this.timeSinceLastLaser += 1;
+        // this.timeSinceLastLaser += 1;
         this.timeSinceLastFire += 1;
     }
     mouseButtonDown(buttonType){
@@ -48,12 +51,15 @@ class Cannon{
         if(buttonType==='right'){
             this.giveFireCommand();
         }
-        
-        
     }
     mouseMoved(){
-        if(this.timeSinceLastLaser>3){
+        // if(this.timeSinceLastLaser>3){
             this.updateDirection();
+        // }
+    }
+    mouseButtonUp(buttonType){
+        if(buttonType==='left'){
+            this.continuousLaser.pause();
         }
     }
     updateDirection(){
@@ -80,9 +86,9 @@ class Cannon{
         // }
     }
     giveLaserCommand(){
-        if(this.timeSinceLastLaser>=this.laserCooldown){
+        // if(this.timeSinceLastLaser>=this.laserCooldown){
             this.laser();
-        }
+        // }
     }
     giveFireCommand(){
         if(this.timeSinceLastFire>=this.fireCooldown){
@@ -90,11 +96,12 @@ class Cannon{
         }
     }
     laser(){
-        this.timeSinceLastLaser = 0;
+        // this.timeSinceLastLaser = 0;
         let laserSize = 2;
-        let laserDamage = 5;
+        let laserDamage = 1;
         let laser = new Laser(this.cannonEndX,this.cannonEndY,this.direction,laserSize,laserDamage,'red');
         this.world.add(laser);
+        this.continuousLaser.play();
     }
     fire(){
         this.timeSinceLastFire = 0;
@@ -107,7 +114,7 @@ class Cannon{
     }
 
 	drawCanvas(ctx){
-        ctx.strokeStyle = "rgba(255, 0, 0, 0.3)";
+        ctx.strokeStyle = "rgba(255, 0, 0, 0.5)";
         ctx.lineWidth = 1;
         if(this.collisionInfo==null){
             CtxAlgs.drawDottedLine(this.cannonEndX,this.cannonEndY,this.lineOfSightEndX,this.lineOfSightEndY,ctx,[13,15]);

@@ -17,7 +17,7 @@ class Debris{
 
 	//Override
 	doOnAdd(){
-		this.world.addEventListener(this,'drawCanvas',this.drawCanvas,this.world.priorities['Projectile']);
+		this.world.addEventListener(this,'drawCanvas',this.drawCanvas,this.world.priorities['Debris']);
         this.world.addEventListener(this,'tick',this.tick);
 	}
     doOnDelete(){
@@ -39,7 +39,7 @@ class Debris{
         ctx.save(); 
         ctx.globalAlpha = this.opacity; 
         Images.drawRotated(this.picture,this.x,this.y,this.size,this.size,this.angle,ctx);
-        ctx.restore(); 
+        ctx.restore();
 	}
 
     toString(){

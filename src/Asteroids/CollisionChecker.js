@@ -36,31 +36,23 @@ class CollisionChecker{
         return asteroidsInRadius;
     }
 
+    //finds the first asteroid in collision path
     //returns {asteroid,collisionPoint,distance} or null
-    static getLineCollisionInfo(startPoint,normalizedDirectionVector){
-        // let _tempAsteroidInfo = {};//store distance and perp point so as to no recalculate
-        let asteroidsInPath = [];
-        let asteroidList = CollisionChecker.asteroidList;
-        for(let i=0;i<asteroidList.length;i++){
-            let asteroid = asteroidList[i];
+    static getLineCollisionInfo(startPoint,normalizedDirectionVector,maxDistance=Number.POSITIVE_INFINITY,excludeAsteroid=null){
+        let asteroidsInPath = CollisionChecker.getAsteroidsInPath(startPoint,normalizedDirectionVector);
+        
 
-            if(CollisionChecker.asteroidInPath(asteroid,startPoint,normalizedDirectionVector)) asteroidsInPath.push(asteroid);
-            // let distanceFromAsteroidCenterToLine = LA.findDistanceOfPointToLine([asteroid.x,asteroid.y],startPoint,normalizedDirectionVector);
-            // if(distanceFromAsteroidCenterToLine<asteroid.radius){
-                
-            //     asteroid.__ccDistanceToLine = distanceFromAsteroidCenterToLine;
-            // }
-        }
-        if(asteroidsInPath.length===0) return null;
-
+        //find the closest one
         let closestAsteroid = null;
         let closestCollisionPoint = null;
         let closestDistance = Number.POSITIVE_INFINITY;
         for(let i=0;i<asteroidsInPath.length;i++){
             let asteroid = asteroidsInPath[i];
+            if(asteroid===excludeAsteroid) continue;
 
             let collisionPoint = CollisionChecker.getCollisionPoint(asteroid,startPoint,normalizedDirectionVector);
             let distanceToCollisionPoint = Math.hypot(startPoint[0]-collisionPoint[0],startPoint[1]-collisionPoint[1]);
+            if(distanceToCollisionPoint>maxDistance) continue;
             if(distanceToCollisionPoint<closestDistance){
                 closestAsteroid = asteroid;
                 closestCollisionPoint = collisionPoint;
@@ -68,14 +60,27 @@ class CollisionChecker{
             }
         }
 
+        if(closestAsteroid==null) return null;
         return {asteroid:closestAsteroid, collisionPoint:closestCollisionPoint, distance:closestDistance};
     }
 
+    //get all asteroids touching the ray
+    static getAsteroidsInPath(startPoint,normalizedDirectionVector){
+        let asteroidsInPath = [];
+        let asteroidList = CollisionChecker.asteroidList;
+        for(let i=0;i<asteroidList.length;i++){
+            let asteroid = asteroidList[i];
+
+            if(CollisionChecker.asteroidInPath(asteroid,startPoint,normalizedDirectionVector)) asteroidsInPath.push(asteroid);
+        }
+        return asteroidsInPath;
+    }
+    // returns whether the asteroid is touching the ray
     static asteroidInPath(asteroid,startPoint,normalizedDirectionVector){
         let distanceOfPointToLine = LA.findDistanceOfPointToLine([asteroid.x,asteroid.y],startPoint,normalizedDirectionVector);
         if(distanceOfPointToLine>asteroid.radius) return false;
 
-        if(Math.hypot(asteroid.x-startPoint[0],asteroid.y-startPoint[1])<asteroid.radius) return true;
+        if(Math.hypot(asteroid.x-startPoint[0],asteroid.y-startPoint[1])<asteroid.radius) return true;//it started inside the asteroid
 
         //check if asteroid is in front  (A-C)dot N > 0
         // let vectorCToA = LA.subtractVectors([asteroid.x,asteroid.y],startPoint);

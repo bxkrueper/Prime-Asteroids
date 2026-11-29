@@ -18,7 +18,7 @@ class AsteroidFactory{
         if(MyMath.isPrime(number)){
             return Math.pow(number,1/3)*10;
         }else{
-            return 1;
+            return Math.pow(number,1/3)*10/5;
         }
         
     }
