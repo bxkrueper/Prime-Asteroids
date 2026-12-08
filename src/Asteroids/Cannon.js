@@ -97,7 +97,7 @@ class Cannon{
     }
     laser(){
         // this.timeSinceLastLaser = 0;
-        let laserSize = 2;
+        let laserSize = 3;
         let laserDamage = 1;
         let laser = new Laser(this.cannonEndX,this.cannonEndY,this.direction,laserSize,laserDamage,'red');
         this.world.add(laser);

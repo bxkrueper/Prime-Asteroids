@@ -17,4 +17,11 @@ class Background{
 		ctx.fillRect(0,camera.canvasHeight-20,camera.canvasWidth,camera.canvasHeight);
 	}
 
+	get groundY(){
+		return this.world.camera.canvasHeight-20;
+	}
+	get bottom(){
+		return this.world.camera.canvasHeight;
+	}
+
 }

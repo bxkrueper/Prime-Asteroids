@@ -35,14 +35,14 @@ class Exhast{
 
 
 	drawCanvas(ctx){
-        ctx.save(); 
-        ctx.globalAlpha = this.opacity; 
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
         Images.drawRotated(this.picture,this.x,this.y,this.size,this.size,this.angle,ctx);
-        ctx.restore(); 
+        ctx.restore();
 	}
 
     toString(){
-        return "Debris";
+        return "Exhast";
     }
 
 }

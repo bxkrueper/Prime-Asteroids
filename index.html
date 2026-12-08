@@ -19,6 +19,11 @@
         <input id="manual_asteroid_input" type="number" min="2" value=2 style="width: 7em;" >
         <button type="button" onclick="worldView.world.asteroidSpawnerManager.manualSpawner.spawnButtonClicked()">Spawn asteroid</button>
     </span>
+    <span id="auto_options" hidden>
+        Slow
+        <input type="range" id="speed_slider" min="0" max="6" value="1" step="1" oninput="AsteroidSpawnerManager.setSpeedFromSlider()">
+        Fast
+    </span>
 </div>
 <canvas id="myCanvas"></canvas>
 

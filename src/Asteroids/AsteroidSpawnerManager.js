@@ -7,7 +7,7 @@ class AsteroidSpawnerManager{
         this.sequentialSpawner = new SequentialSpawner(); this.namesToSpawners[this.sequentialSpawner.name] = this.sequentialSpawner;
         this.randomSequentialSpawner = new RandomSequentialSpawner(); this.namesToSpawners[this.randomSequentialSpawner.name] = this.randomSequentialSpawner;
         this.nullSpawner = new NullSpawner(); this.namesToSpawners[this.nullSpawner.name] = this.nullSpawner;
-
+        AsteroidSpawnerManager.setSpeedFromSlider();
 
         this.currentSpawner = this.manualSpawner;
     }
@@ -37,6 +37,12 @@ class AsteroidSpawnerManager{
         this.world.add(asteriod);
     }
 
+    static sliderToTicksToSpawn = {0:210,1:135,2:100,3:80,4:65,5:50,6:40};
+    static setSpeedFromSlider(){
+        let slider = document.getElementById('speed_slider');
+        let value = slider.value;
+        AsteroidSpawnerManager.ticksToSpawn = AsteroidSpawnerManager.sliderToTicksToSpawn[value];
+    }
 }
 
 
@@ -77,6 +83,10 @@ class SequentialSpawner{
     //Override
     doOnAdd(){
         this.world.addEventListener(this,'tick',this.tick);
+        document.getElementById('auto_options').hidden = false;
+    }
+    doOnDelete(){
+        document.getElementById('auto_options').hidden = true;
     }
 
     tick(){
@@ -91,7 +101,7 @@ class SequentialSpawner{
     }
 
     getNextTickToSpawn(tickNumber){
-        return tickNumber + 135;
+        return tickNumber + AsteroidSpawnerManager.ticksToSpawn;
     }
 
     spawnAsteroid(asteroidNumber){
@@ -114,6 +124,10 @@ class RandomSequentialSpawner{
     //Override
     doOnAdd(){
         this.world.addEventListener(this,'tick',this.tick);
+        document.getElementById('auto_options').hidden = false;
+    }
+    doOnDelete(){
+        document.getElementById('auto_options').hidden = true;
     }
 
     tick(){
@@ -128,7 +142,7 @@ class RandomSequentialSpawner{
     }
 
     getNextTickToSpawn(tickNumber){
-        return tickNumber + 135;
+        return tickNumber + AsteroidSpawnerManager.ticksToSpawn;
     }
 
     spawnAsteroid(asteroidID){

@@ -62,6 +62,10 @@ class Asteroid{
 
         this._timeSinceDamage += 1;
 
+        if(this.isContactingGround()){
+            this.world.add(new Explosion(this.x,this.y,this.radius,50));
+            this.world.delete(this);
+        }
         if(this.outOfBounds()){
             this.world.delete(this);
         }
@@ -182,6 +186,10 @@ class Asteroid{
         }
     }
 
+    isContactingGround(){
+        let background = this.world.background;
+        return this.y>background.groundY || this.y+this.radius>background.bottom;
+    }
     outOfBounds(){
         let camera = this.world.camera;
         return this.x+this.radius<-10 || this.x-this.radius>camera.canvasWidth+10 || this.y+this.radius<-10 || this.y-this.radius>camera.canvasHeight+10;

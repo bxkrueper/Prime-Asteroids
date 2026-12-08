@@ -10,6 +10,7 @@ class Laser{
 
         this.ticksAlive = 0;
         this.ticksToLive = 1;
+        this.partReflected = 0.6;
         // this.sound = Sounds.get("laser.mp3");
         this.clankSound = Sounds.get("clank.mp3");
 
@@ -25,27 +26,27 @@ class Laser{
 
         this.calculateCollisionInfo();
 
-        if(this.finalTarget!=null){
-            if(this.finalTarget.isPrime){
-                // this.clankSound.currentTime = 0;
-                // this.clankSound.play();
-            }else{
-                this.finalTarget.damage(this.damage);
-            }
+        for(let i=0;i<this.targetInfoList.length;i++){
+            let targetInfo = this.targetInfoList[i];
+            targetInfo.target.damage(targetInfo.damage);
         }
     }
     doOnDelete(){
     }
 
-    //calculates this.path (includes edge of map)
-    //and this.finalTarget
+    //calculates this.path (includes edge of map) for the draw functions
+    //and this.targetInfoList: [{target:asteroid, damage:#}]
     calculateCollisionInfo(){
         this.path = [[this.startX,this.startY]];
+        this.targetInfoList = [];
+        let currentLaserPower = this.damage;
         let currentDirection = this.startingDirection;
         let currentCollisionInfo = CollisionChecker.getLineCollisionInfo([this.startX,this.startY],[Math.cos(currentDirection),Math.sin(currentDirection)]);
         while(currentCollisionInfo!=null && currentCollisionInfo.asteroid.isPrime){
             this.path.push([currentCollisionInfo.collisionPoint[0],currentCollisionInfo.collisionPoint[1]]);
             let asteroid = currentCollisionInfo.asteroid;
+            this.targetInfoList.push({target:asteroid,damage:currentLaserPower*(1-this.partReflected)});
+            currentLaserPower*=this.partReflected;
             currentDirection = Laser.reflectDirection(currentDirection,[asteroid.x,asteroid.y],currentCollisionInfo.collisionPoint)
             currentCollisionInfo = CollisionChecker.getLineCollisionInfo(this.path[this.path.length-1],[Math.cos(currentDirection),Math.sin(currentDirection)],undefined,currentCollisionInfo.asteroid);
         }
@@ -56,10 +57,9 @@ class Laser{
             let length = Math.max(camera.canvasWidth,camera.canvasHeight)*2;//arbatrary length beyond the screen to not bother calculating the exact edge of the screen
             let lastPointOffScreen = [lastLaunchPoint[0]+length*Math.cos(currentDirection),lastLaunchPoint[1]+length*Math.sin(currentDirection)];
             this.path.push(lastPointOffScreen);
-            this.finalTarget = null;
         }else{
             this.path.push([currentCollisionInfo.collisionPoint[0],currentCollisionInfo.collisionPoint[1]]);
-            this.finalTarget = currentCollisionInfo.asteroid;
+            this.targetInfoList.push({target:currentCollisionInfo.asteroid,damage:currentLaserPower});
         }
     }
 
@@ -85,15 +85,22 @@ class Laser{
 
 
 	drawCanvas(ctx){
+        ctx.save();
         ctx.strokeStyle = this.color;
-        ctx.lineWidth = this.size;
+        let currentSize = this.size;
+        let currerntOpacity = 1;
+
         
         for(let i=0;i<this.path.length-1;i++){
             let startPoint = this.path[i];
             let endPoint = this.path[i+1];
+            ctx.lineWidth = currentSize;
+            ctx.globalAlpha = currerntOpacity;
             CtxAlgs.drawLine(startPoint[0],startPoint[1],endPoint[0],endPoint[1],ctx);
+            currentSize*=this.partReflected;
+            currerntOpacity*=this.partReflected;
         }
-        
+        ctx.restore();
 	}
 
     toString(){
